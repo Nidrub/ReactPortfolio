@@ -1,0 +1,197 @@
+
+
+header {
+    background-color: black;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    min-height: var(--header-height);
+    /* Fix flicker, basically telling it to process in the GPU to prevent flicker */
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.header-container {
+    display: inherit;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    flex-wrap: initial;
+    width: var(--width-set);
+    margin: 0 4vw;
+    gap: 2vw;
+    padding: 10px 0; /* top-bottom left-right*/
+}
+
+#logo h1 {
+    color: white;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+/*button*/
+.hamburger-icon {
+    width: 30px;
+    height: 30px; /* square button */
+    display: none;
+    flex-direction: column;
+    justify-content: space-around; /* evenly space bars */
+    align-items: center;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 5px; /* keeps clickable area padded */
+}
+
+.line {
+    width: 100%;
+    height: 3px;
+    border-radius: 1px;
+    background-color: lightgray;
+    transition: all 0.3s ease-in-out; /* Apply transition for smooth animation when dealing with teh changes */
+}
+
+#navigation {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+}
+
+#navbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#navbar li {
+    list-style: none;
+    padding: 0 5px;
+}
+
+#navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    position: relative; /*needed for it to show under it*/
+    transition: all 0.3s ease;
+
+}
+
+/*navigation bar animations*/
+#navbar a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px; /* Adjust as needed */
+    width: 0;
+    height: 2px; /* Thickness of underline */
+    background-color: white; /* Uses the same color as the icon/text */
+    transition: width 0.1s ease;
+}
+
+#navbar a:hover::after {
+    width: 100%;
+}
+
+
+/*Social list*/
+#nav-social {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+#nav-social li {
+    list-style: none;
+}
+
+#nav-social li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.7rem;
+    display: inline-block;
+    transition: transform 0.2s ease-in-out;
+    padding: 10px 0;
+}
+
+#nav-social li a:hover {
+    transform: scale(1.1) translateY(-5px);
+}
+/*at width 950*/
+@media (max-width: 950px) {
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    #navigation {
+        max-height: 0; /* fully hidden */
+        overflow: hidden; /* hides content until expanded */
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        background: black;
+        width: 100%;
+        transition: max-height 0.4s ease-in-out; /* smooth slide */
+    }
+
+    /* When active, expand */
+    #navigation.active {
+        max-height: 300px; /* big enough for all nav items */
+    }
+
+    /*hamburger animation*/
+    .hamburger-icon {
+        display: flex;
+    }
+
+    /* Turn into X */
+    .hamburger-icon.open {
+        justify-content: center; /* stack bars in middle when open */
+        position: relative;
+    }
+
+    .hamburger-icon.open .line:nth-child(1) {
+        position: absolute;
+        transform: rotate(45deg);
+    }
+
+    .hamburger-icon.open .line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger-icon.open .line:nth-child(3) {
+        position: absolute;
+        transform: rotate(-45deg);
+    }
+
+    #navbar {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 10px 0;
+    }
+
+    #nav-social li {
+        padding-right: 5px;
+    }
+
+    #nav-social li a:hover {
+        transform: none;
+    }
+}
+
